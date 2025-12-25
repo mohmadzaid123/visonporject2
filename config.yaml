@@ -1,0 +1,43 @@
+# Configuration for Image Retrieval System
+# You can use this file with: python main.py build_index --config config.yaml
+# (Note: CLI args override config file values)
+
+# Dataset
+dataset_dir: "caltech-101"
+seed: 42
+
+# Output
+out_dir: "output/spm_k1000"
+
+# Method selection
+method: "spm"  # Options: color, bovw, tfidf, spm
+
+# Image preprocessing
+max_side: 512  # Maximum image dimension
+
+# SIFT parameters
+use_rootsift: 1  # 1 for RootSIFT, 0 for SIFT
+sift_nfeatures: 500
+sift_contrast_threshold: 0.04
+sift_edge_threshold: 10
+
+# Vocabulary parameters
+k: 1000  # Vocabulary size (number of visual words)
+max_images_for_vocab: 1000  # Images used for vocabulary training
+max_descriptors_total: 200000  # Max descriptors for k-means
+rebuild_vocab: false  # Force rebuild vocabulary even if cached
+
+# Evaluation parameters
+queries_per_class: 5
+topk: 10
+save_csv: 1
+save_montages: 1
+n_montages: 10
+
+# Color histogram parameters (for color baseline)
+color_space: "hsv"
+color_bins: [32, 32, 8]  # H, S, V bins
+
+# SPM parameters
+spm_levels: [0, 1, 2]  # Pyramid levels
+spm_weights: [0.25, 0.25, 0.5]  # Weights for each level
